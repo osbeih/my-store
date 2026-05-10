@@ -1,7 +1,7 @@
 <form class="form" #form="ngForm" (ngSubmit)="onSubmit(form)">
     <div class="control">
         <label>Name:</label>
-        <input name="name" required minlength="4" maxlength="50" type="text" [(ngModel)]="name">
+        <input name="name" required minlength="4" maxlength="50" type="text" [(ngModel)]="name" (ngModelChange)="onNameChange($event)">
     </div>
     <div class="control">
         <label>Address:</label>

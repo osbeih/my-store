@@ -1,6 +1,5 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { ProductType } from '../../models/product';
-import { CartService } from '../services/cart';
 
 @Component({
   selector: 'app-product',
@@ -11,9 +10,9 @@ import { CartService } from '../services/cart';
 export class Product {
 
   @Input() product: ProductType;
+  @Output() addToCart: EventEmitter<ProductType> = new EventEmitter();
 
   constructor(
-    private cartService: CartService,
     private cdr: ChangeDetectorRef
   ) {
     this.product = {
@@ -30,15 +29,15 @@ export class Product {
     this.product.quantity = 1
   }
 
-  addToCart(product: ProductType) {
-    this.cartService.addToCart(product)
-  }
-
-  updateQuantity(event: Event) {
-    const selectElement = event.target as HTMLSelectElement;
-    const quantity = Number(selectElement.value);
-    this.product.quantity = quantity;
+  onQuantityChange(value: number) {
+    this.product.quantity = value;
     this.cdr.detectChanges();
   }
+
+  onAddToCart(product: ProductType) {
+    this.addToCart.emit(product);
+  }
+
+
 
 }

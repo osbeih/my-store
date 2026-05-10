@@ -5,6 +5,14 @@ My first angular project!
 This project is a simple online store that sells products.
 It has a product list, product details, cart, and checkout.
 
+## Installation
+
+To install the project dependencies, run:
+
+```bash
+npm install
+```
+
 ## Development server
 
 To start a local development server, run:

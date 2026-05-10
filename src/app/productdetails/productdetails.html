@@ -6,7 +6,7 @@
             <p>{{ product.description }}</p>
             <p>Price: ${{ product.price }}</p>
         </div>
-        <input type="number" min="1" [(ngModel)]="product.quantity">
+        <input type="number" min="1" [(ngModel)]="product.quantity" (ngModelChange)="onQuantityChange($event)">
         <button class="btn" (click)="addToCart(product)">Add to Cart</button>
         <a routerLink="/">
             < Back to Products</a>

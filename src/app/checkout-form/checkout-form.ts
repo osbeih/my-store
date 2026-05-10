@@ -21,15 +21,15 @@ export class CheckoutForm {
     private cartService: CartService
   ) { }
 
+  onNameChange(value: string) {
+  }
+
   onSubmit(form: any) {
-    this.router.navigate(['/checkout'], {
-      state: {
-        name: this.name,
-        address: this.address,
-        credit: this.credit
-      }
+    this.checkout.emit({
+      name: this.name,
+      address: this.address,
+      credit: this.credit
     });
-    this.cartService.clearCart();
   }
 
 }

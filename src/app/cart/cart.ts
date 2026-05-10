@@ -50,6 +50,12 @@ export class Cart {
     return this.cart.reduce((acc, item) => acc + item.price * item.quantity, 0)
   }
 
+  onCheckout(formData: any) {
+    this.router.navigate(['/checkout'], {
+      state: formData
+    });
+    this.cartService.clearCart();
+  }
 
 }
 

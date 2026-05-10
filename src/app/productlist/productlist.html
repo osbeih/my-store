@@ -1,6 +1,6 @@
 
 <div class="container">
     <div *ngFor="let product of products">
-        <app-product [product]="product"></app-product>
+        <app-product [product]="product" (addToCart)="onAddToCart($event)"></app-product>
     </div>
 </div>

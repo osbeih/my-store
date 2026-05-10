@@ -39,11 +39,8 @@ export class Productdetails {
     this.cartService.addToCart(product)
   }
 
-  updateQuantity(event: Event) {
-    const inputElement = event.target as HTMLInputElement;
-    const quantity = Number(inputElement.value);
-    this.product.quantity = quantity
-
+  onQuantityChange(value: number) {
+    this.product.quantity = value;
     this.cdr.detectChanges();
   }
 
