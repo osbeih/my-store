@@ -1,0 +1,32 @@
+@if(cart.length === 0) {
+<div class="empty">
+    <h3>No products added yet</h3>
+    <a routerLink="/">Back to Products</a>
+</div>
+} @else {
+
+<div class="main">
+    <div class="products">
+        <div class="cart" *ngFor="let item of cart">
+            <img class="img" [src]="item.url">
+            <div class="info">
+                <p>{{item.name}}</p>
+                <p>{{item.description}}</p>
+                <p>Price: ${{item.price}}</p>
+                <p>Quantity: {{item.quantity}}</p>
+                <select (change)="updateQuantity(item.id, $event)">
+                    @for (quantity of [1, 2, 3, 4, 5]; track quantity) {
+                    <option [value]="quantity">{{quantity}}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div *ngIf="cart.length > 0" class="checkout">
+            <p>Total price: ${{subTotal()}}</p>
+        </div>
+
+    </div>
+    <app-checkout-form></app-checkout-form>
+</div>
+
+}

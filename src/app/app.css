@@ -1,0 +1,27 @@
+.nav {
+    background-color: rgb(40, 40, 202);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.nav img {
+    width: 25px;
+    height: 25px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    margin: auto;
+}

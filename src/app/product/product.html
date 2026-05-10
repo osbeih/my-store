@@ -1,0 +1,10 @@
+<div class="product-card">
+    <img class="img" [src]="product.url" routerLink="/productdetails/{{product.id}}">
+    <div>
+        <h3>{{product.name}}</h3>
+        <h4>${{product.price}}</h4>
+    </div>
+    <input type="number" min="1" (change)="updateQuantity($event)" value="1">
+    <button class="btn" (click)="addToCart(product)">Add to Cart</button>
+
+</div>

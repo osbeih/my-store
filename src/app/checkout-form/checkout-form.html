@@ -1,0 +1,15 @@
+<form class="form" #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <div class="control">
+        <label>Name:</label>
+        <input name="name" required minlength="4" maxlength="50" type="text" [(ngModel)]="name">
+    </div>
+    <div class="control">
+        <label>Address:</label>
+        <input name="Address" required minlength="1" maxlength="50" type="text" [(ngModel)]="address">
+    </div>
+    <div class="control">
+        <label>Credit:</label>
+        <input name="credit" required minlength="16" maxlength="16" type="text" [(ngModel)]="credit">
+    </div>
+    <button class="btn" type="submit" [disabled]="form.invalid">Checkout</button>
+</form>

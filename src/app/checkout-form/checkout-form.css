@@ -1,0 +1,38 @@
+.form {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    gap: 10px;
+    width: fit-content;
+}
+
+
+
+.control {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    width: 250px;
+    height: 25px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.btn {
+    width: 260px;
+    height: 25px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: rgb(71, 107, 241);
+    color: white;
+}
+
+btn:disabled {
+    background-color: #ccc;
+}
